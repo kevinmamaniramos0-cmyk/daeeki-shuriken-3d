@@ -1,0 +1,13 @@
+{
+  "name": "daeeki-shuriken-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shuriken Optical Glass — Three.js experience bundle for Framer (baseline production-01)",
+  "scripts": {
+    "build": "node build-bundle.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

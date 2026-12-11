@@ -1,0 +1,13 @@
+{
+  "name": "shuriken-fable-threejs-experience",
+  "version": "1.0.0",
+  "description": "Shuriken optical iridescent glass — Three.js experience (baseline shuriken-optical-glass-production-01)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

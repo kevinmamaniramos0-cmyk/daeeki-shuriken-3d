@@ -1,0 +1,421 @@
+{
+ "inputs": {
+  "experience-src/glass-test/node_modules/three/build/three.core.js": {
+   "bytes": 1403455,
+   "imports": [],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/build/three.module.js": {
+   "bytes": 603113,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.core.js",
+     "kind": "import-statement",
+     "original": "./three.core.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.core.js",
+     "kind": "import-statement",
+     "original": "./three.core.js"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": {
+   "bytes": 35539,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/loaders/GLTFLoader.js": {
+   "bytes": 114739,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+     "kind": "import-statement",
+     "original": "../utils/BufferGeometryUtils.js"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/controls/OrbitControls.js": {
+   "bytes": 38703,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/shaders/CopyShader.js": {
+   "bytes": 729,
+   "imports": [],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/Pass.js": {
+   "bytes": 4218,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/ShaderPass.js": {
+   "bytes": 3228,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/Pass.js",
+     "kind": "import-statement",
+     "original": "./Pass.js"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/MaskPass.js": {
+   "bytes": 4694,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/Pass.js",
+     "kind": "import-statement",
+     "original": "./Pass.js"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/EffectComposer.js": {
+   "bytes": 8477,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/shaders/CopyShader.js",
+     "kind": "import-statement",
+     "original": "../shaders/CopyShader.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/ShaderPass.js",
+     "kind": "import-statement",
+     "original": "./ShaderPass.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/MaskPass.js",
+     "kind": "import-statement",
+     "original": "./MaskPass.js"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/RenderPass.js": {
+   "bytes": 4112,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/Pass.js",
+     "kind": "import-statement",
+     "original": "./Pass.js"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/shaders/LuminosityHighPassShader.js": {
+   "bytes": 1291,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js": {
+   "bytes": 14388,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/Pass.js",
+     "kind": "import-statement",
+     "original": "./Pass.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/shaders/CopyShader.js",
+     "kind": "import-statement",
+     "original": "../shaders/CopyShader.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/shaders/LuminosityHighPassShader.js",
+     "kind": "import-statement",
+     "original": "../shaders/LuminosityHighPassShader.js"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/shaders/OutputShader.js": {
+   "bytes": 1876,
+   "imports": [],
+   "format": "esm"
+  },
+  "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/OutputPass.js": {
+   "bytes": 4029,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/Pass.js",
+     "kind": "import-statement",
+     "original": "./Pass.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/shaders/OutputShader.js",
+     "kind": "import-statement",
+     "original": "../shaders/OutputShader.js"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/_build-staging/baseline.tsx": {
+   "bytes": 21367,
+   "imports": [],
+   "format": "esm"
+  },
+  "experience-src/glass-test/_build-staging/dispersion-patch.tsx": {
+   "bytes": 5010,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/_build-staging/glass-runtime.tsx": {
+   "bytes": 7399,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/baseline.tsx",
+     "kind": "import-statement",
+     "original": "./baseline"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/dispersion-patch.tsx",
+     "kind": "import-statement",
+     "original": "./dispersion-patch"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/_build-staging/environment-runtime.tsx": {
+   "bytes": 12612,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/baseline.tsx",
+     "kind": "import-statement",
+     "original": "./baseline"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/_build-staging/animation-runtime.tsx": {
+   "bytes": 6014,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/baseline.tsx",
+     "kind": "import-statement",
+     "original": "./baseline"
+    }
+   ],
+   "format": "esm"
+  },
+  "experience-src/glass-test/_build-staging/shuriken-runtime.tsx": {
+   "bytes": 45077,
+   "imports": [
+    {
+     "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
+     "kind": "import-statement",
+     "original": "three"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+     "kind": "import-statement",
+     "original": "three/addons/loaders/GLTFLoader.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/controls/OrbitControls.js",
+     "kind": "import-statement",
+     "original": "three/addons/controls/OrbitControls.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/EffectComposer.js",
+     "kind": "import-statement",
+     "original": "three/addons/postprocessing/EffectComposer.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/RenderPass.js",
+     "kind": "import-statement",
+     "original": "three/addons/postprocessing/RenderPass.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+     "kind": "import-statement",
+     "original": "three/addons/postprocessing/UnrealBloomPass.js"
+    },
+    {
+     "path": "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/OutputPass.js",
+     "kind": "import-statement",
+     "original": "three/addons/postprocessing/OutputPass.js"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/baseline.tsx",
+     "kind": "import-statement",
+     "original": "./baseline"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/glass-runtime.tsx",
+     "kind": "import-statement",
+     "original": "./glass-runtime"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/environment-runtime.tsx",
+     "kind": "import-statement",
+     "original": "./environment-runtime"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/animation-runtime.tsx",
+     "kind": "import-statement",
+     "original": "./animation-runtime"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/dispersion-patch.tsx",
+     "kind": "import-statement",
+     "original": "./dispersion-patch"
+    }
+   ],
+   "format": "esm"
+  }
+ },
+ "outputs": {
+  "dist/shuriken-experience.bundle.js": {
+   "imports": [],
+   "exports": [
+    "ShurikenExperience"
+   ],
+   "entryPoint": "experience-src/glass-test/_build-staging/shuriken-runtime.tsx",
+   "inputs": {
+    "experience-src/glass-test/node_modules/three/build/three.module.js": {
+     "bytesInOutput": 331112
+    },
+    "experience-src/glass-test/node_modules/three/build/three.core.js": {
+     "bytesInOutput": 369591
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": {
+     "bytesInOutput": 991
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/loaders/GLTFLoader.js": {
+     "bytesInOutput": 43094
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/controls/OrbitControls.js": {
+     "bytesInOutput": 19064
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/shaders/CopyShader.js": {
+     "bytesInOutput": 427
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/Pass.js": {
+     "bytesInOutput": 617
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/ShaderPass.js": {
+     "bytesInOutput": 811
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/MaskPass.js": {
+     "bytesInOutput": 1096
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/EffectComposer.js": {
+     "bytesInOutput": 2568
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/RenderPass.js": {
+     "bytesInOutput": 971
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/shaders/LuminosityHighPassShader.js": {
+     "bytesInOutput": 844
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js": {
+     "bytesInOutput": 8021
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/shaders/OutputShader.js": {
+     "bytesInOutput": 1492
+    },
+    "experience-src/glass-test/node_modules/three/examples/jsm/postprocessing/OutputPass.js": {
+     "bytesInOutput": 1440
+    },
+    "experience-src/glass-test/_build-staging/baseline.tsx": {
+     "bytesInOutput": 5790
+    },
+    "experience-src/glass-test/_build-staging/dispersion-patch.tsx": {
+     "bytesInOutput": 1376
+    },
+    "experience-src/glass-test/_build-staging/glass-runtime.tsx": {
+     "bytesInOutput": 2879
+    },
+    "experience-src/glass-test/_build-staging/environment-runtime.tsx": {
+     "bytesInOutput": 4557
+    },
+    "experience-src/glass-test/_build-staging/animation-runtime.tsx": {
+     "bytesInOutput": 2471
+    },
+    "experience-src/glass-test/_build-staging/shuriken-runtime.tsx": {
+     "bytesInOutput": 20364
+    }
+   },
+   "bytes": 819703
+  }
+ }
+}
