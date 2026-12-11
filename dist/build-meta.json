@@ -276,8 +276,13 @@
    ],
    "format": "esm"
   },
+  "experience-src/glass-test/_build-staging/shuriken-motion.tsx": {
+   "bytes": 11064,
+   "imports": [],
+   "format": "esm"
+  },
   "experience-src/glass-test/_build-staging/shuriken-runtime.tsx": {
-   "bytes": 45077,
+   "bytes": 47940,
    "imports": [
     {
      "path": "experience-src/glass-test/node_modules/three/build/three.module.js",
@@ -338,6 +343,11 @@
      "path": "experience-src/glass-test/_build-staging/dispersion-patch.tsx",
      "kind": "import-statement",
      "original": "./dispersion-patch"
+    },
+    {
+     "path": "experience-src/glass-test/_build-staging/shuriken-motion.tsx",
+     "kind": "import-statement",
+     "original": "./shuriken-motion"
     }
    ],
    "format": "esm"
@@ -352,10 +362,10 @@
    "entryPoint": "experience-src/glass-test/_build-staging/shuriken-runtime.tsx",
    "inputs": {
     "experience-src/glass-test/node_modules/three/build/three.module.js": {
-     "bytesInOutput": 331112
+     "bytesInOutput": 331155
     },
     "experience-src/glass-test/node_modules/three/build/three.core.js": {
-     "bytesInOutput": 369591
+     "bytesInOutput": 369571
     },
     "experience-src/glass-test/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": {
      "bytesInOutput": 991
@@ -411,11 +421,14 @@
     "experience-src/glass-test/_build-staging/animation-runtime.tsx": {
      "bytesInOutput": 2471
     },
+    "experience-src/glass-test/_build-staging/shuriken-motion.tsx": {
+     "bytesInOutput": 3548
+    },
     "experience-src/glass-test/_build-staging/shuriken-runtime.tsx": {
-     "bytesInOutput": 20364
+     "bytesInOutput": 21641
     }
    },
-   "bytes": 819703
+   "bytes": 824551
   }
  }
 }

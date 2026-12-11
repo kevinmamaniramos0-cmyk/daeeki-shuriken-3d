@@ -156,6 +156,7 @@ interface ExperienceInstance {
     setViewportProfile?(mode: string): unknown
     setReducedMotion?(active: boolean): unknown
     playSequence?(options: { intro?: string | null; loop?: string | null }): unknown
+    playMotion?(): unknown
     stopLoop?(): unknown
     setInteractionConfig?(config: {
         pointer?: boolean
@@ -896,17 +897,24 @@ export default function Shuriken_3d(props: Props) {
         // declara que clips usar. Si no existen, el runtime avisa y se queda
         // en IDLE; nunca se inventa una animacion.
         if (playbackMode === "IntroLoop") {
-            experience.playSequence?.({
-                intro: introClip.trim() || null,
-                loop: loopClip.trim() || null,
-            })
+            // V0.2.6: el runtime nuevo trae playMotion() (intro matte->glass +
+            // loop spin + acentos). Si el bundle es anterior, cae a la secuencia
+            // generica declarando los clips del GLB final.
+            if (typeof (experience as any).playMotion === "function") {
+                ;(experience as any).playMotion()
+            } else {
+                experience.playSequence?.({
+                    intro: introClip.trim() || "INTRO_Appear",
+                    loop: loopClip.trim() || "LOOP_Spin",
+                })
+            }
             return
         }
 
         if (playbackMode === "Loop") {
             experience.playSequence?.({
                 intro: null,
-                loop: loopClip.trim() || null,
+                loop: loopClip.trim() || "LOOP_Spin",
             })
             return
         }

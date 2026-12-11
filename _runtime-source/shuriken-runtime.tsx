@@ -15,6 +15,7 @@ import { GlassRuntime, collectGlassMaterials } from "./glass-runtime";
 import { EnvironmentRuntime } from "./environment-runtime";
 import { AnimationRuntime, MODE } from "./animation-runtime";
 import { dispersionPatchStatus } from "./dispersion-patch";
+import { createShurikenMotion } from "./shuriken-motion";
 
 /**
  * SHURIKEN EXPERIENCE
@@ -87,6 +88,8 @@ export class ShurikenExperience {
   declare activeCameraName: any
   declare glass: GlassRuntime
   declare animation: any
+  declare motion: any
+  declare _motionDriving: boolean
   declare model: any
   declare _clock: THREE.Clock
   declare _renderMode: 'demand' | 'continuous'
@@ -242,6 +245,8 @@ export class ShurikenExperience {
 
     this.glass = new GlassRuntime(OPTICAL_IRIDESCENT_GLASS);
     this.animation = null as any;
+    this.motion = null as any;
+    this._motionDriving = false;
     this.model = null as any;
 
     this._clock = new THREE.Clock();
@@ -396,6 +401,24 @@ export class ShurikenExperience {
     // Animaciones reales del GLB. Nada reconstruido a mano.
     this.animation = new AnimationRuntime(gltf.scene, gltf.animations);
     this.animation.mixer.addEventListener('finished', this._onClipFinished);
+
+    // V0.2.6 — motion hero (intro matte->glass, loop spin, acentos). Comparte
+    // el MISMO mixer que AnimationRuntime: no hay segundo mixer ni segundo RAF.
+    // Solo existe si el GLB trae de verdad los tres clips; con el GLB preview
+    // queda null y el comportamiento anterior se mantiene intacto.
+    const MOTION_CLIPS = ['INTRO_Appear', 'LOOP_Spin', 'ACCENT_Pulse'];
+    if (MOTION_CLIPS.every((n) => this.animation.clips.has(n))) {
+      this.motion = createShurikenMotion({
+        THREE,
+        mixer: this.animation.mixer,
+        animations: gltf.animations,
+        root: gltf.scene,
+        materialName: 'MAT_GLASS_Shuriken',
+        reducedMotion: false,     // el host decide via playMotion(); no se auto-bloquea
+        ownsMixerUpdate: true,    // mientras conduce, el motion avanza el mixer
+      });
+    }
+
     this.animation.enterScrub(ANIMATION.scrubClip);
 
     this.setQuality(this._quality);
@@ -414,6 +437,7 @@ export class ShurikenExperience {
    * No aplica smoothing: es progreso directo, a proposito.
    */
   setProgress(value: number) {
+    this._yieldMotion('scroll');
     if (this.animation.mode !== MODE.SCRUB) this.animation.enterScrub(ANIMATION.scrubClip);
     this.animation.setProgress(value);
     // El scroll del usuario toma el control de inmediato. enterScrub() ya hizo
@@ -431,6 +455,7 @@ export class ShurikenExperience {
   /** Reproduccion temporal normal (CINEMATIC_HERO). Modo distinto del scrub. */
   /** Reproduccion explicita. Maxima prioridad: pisa intro, loop y scroll. */
   play(name: string = ANIMATION.cinematicClip, options: any = {}) {
+    this._yieldMotion('scroll');
     this.animation.play(name, options);
     this._setPlaybackState(PLAYBACK_STATE.CINEMATIC);
     return this;
@@ -474,8 +499,36 @@ export class ShurikenExperience {
     return this;
   }
 
+  /**
+   * V0.2.6 — Motion hero: intro (matte->glass) -> loop spin -> acentos.
+   * Conduce el MISMO mixer a traves del modulo shuriken-motion. Si el GLB no
+   * trae los clips de motion, cae a la secuencia generica intro->loop.
+   */
+  playMotion() {
+    if (!this.motion) {
+      return this.playSequence({ intro: 'INTRO_Appear', loop: 'LOOP_Spin' });
+    }
+    this.animation.stop();          // libera el mixer: solo el motion conduce
+    this._motionDriving = true;
+    this.motion.setMode(this._reducedMotion ? 'static' : 'intro');
+    this._setPlaybackState(PLAYBACK_STATE.INTRO);
+    return this;
+  }
+
+  /** El motion cede el mixer (scroll/cinematic/static/reset toman el control). */
+  _yieldMotion(mode: string = 'scroll') {
+    if (this.motion && this._motionDriving) this.motion.setMode(mode);
+    this._motionDriving = false;
+  }
+
   /** Corta intro/loop y deja la pose actual. No toca el scrub. */
   stopLoop() {
+    if (this._motionDriving) {
+      this.motion.setMode('static');
+      this._motionDriving = false;
+      this._setPlaybackState(PLAYBACK_STATE.IDLE);
+      return this;
+    }
     if (this._playbackState === PLAYBACK_STATE.LOOP ||
         this._playbackState === PLAYBACK_STATE.INTRO) {
       this.animation.pause();
@@ -490,12 +543,25 @@ export class ShurikenExperience {
     if (this._playbackState !== PLAYBACK_STATE.PAUSED) {
       this._stateBeforePause = this._playbackState;
     }
+    if (this._motionDriving) {
+      this.motion.setMode('static');
+      this._motionDriving = false;
+      this._setPlaybackState(PLAYBACK_STATE.PAUSED);
+      return this;
+    }
     this.animation.pause();
     this._setPlaybackState(PLAYBACK_STATE.PAUSED);
     return this;
   }
 
   resume() {
+    // Si estaba conduciendo el motion, vuelve al loop (no re-lanza la intro).
+    if (this.motion && this._stateBeforePause === PLAYBACK_STATE.INTRO) {
+      this._motionDriving = true;
+      this.motion.setMode(this._reducedMotion ? 'static' : 'loop');
+      this._setPlaybackState(PLAYBACK_STATE.INTRO);
+      return this;
+    }
     this.animation.resume();
     // Vuelve al estado que habia antes de pausar, no a uno generico.
     const back = this.animation.mode === MODE.PLAYBACK
@@ -509,6 +575,7 @@ export class ShurikenExperience {
 
   /** Vuelve al estado inicial: scrub en 0 y camara de produccion por defecto. */
   reset() {
+    this._yieldMotion('static');
     this.animation.enterScrub(ANIMATION.scrubClip);
     this.animation.setProgress(0);
     this.useCamera(CAMERAS.scrubCamera);
@@ -662,6 +729,7 @@ export class ShurikenExperience {
     if (this._reducedMotion) {
       this._interaction.pointerTarget.set(0, 0);
       this._interaction.converged = false;
+      if (this._motionDriving) this.motion.setMode('static');
     }
     this.invalidate();
     return this;
@@ -854,6 +922,7 @@ export class ShurikenExperience {
     const s = this._playbackState;
     const needsFrames =
       this.controls.enabled ||
+      this._motionDriving ||
       s === PLAYBACK_STATE.INTRO ||
       s === PLAYBACK_STATE.LOOP ||
       s === PLAYBACK_STATE.CINEMATIC;
@@ -917,6 +986,7 @@ export class ShurikenExperience {
     this.renderer.domElement.removeEventListener('webglcontextlost', this._onContextLostEvent);
     this.renderer.domElement.removeEventListener('webglcontextrestored', this._onContextRestoredEvent);
     this.controls.dispose();
+    if (this.motion) this.motion.dispose();
     if (this.animation) this.animation.dispose();
     this.glass.dispose();              // libera el parche de dispersion
     this.environment.dispose();
@@ -1123,7 +1193,8 @@ export class ShurikenExperience {
     // llega, deja de pedirlos y se vuelve solo a reposo.
     const settled = this._advanceInteraction();
 
-    this.animation.update(delta);
+    if (this._motionDriving && this.motion) this.motion.update(delta);
+    else this.animation.update(delta);
     // Despues del mixer: el rig compone sobre la pose que Blender acaba de
     // escribir en la camara. Nunca antes, o se usaria la pose del frame previo.
     this._applyResponsiveFraming();
