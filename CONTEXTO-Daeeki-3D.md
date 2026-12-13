@@ -131,7 +131,7 @@ congela en código.
 **Repo del primer modelo:** https://github.com/kevinmamaniramos0-cmyk/daeeki-shuriken-3d (público)
 **URL del bundle del Shuriken en Framer:**
 ```
-https://cdn.jsdelivr.net/gh/kevinmamaniramos0-cmyk/daeeki-shuriken-3d@7b970ed/dist/shuriken-experience.bundle.js
+https://cdn.jsdelivr.net/gh/kevinmamaniramos0-cmyk/daeeki-shuriken-3d@34b2b98/dist/shuriken-experience.bundle.js
 ```
 
 ### Actualizar un bundle
